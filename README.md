@@ -7,6 +7,8 @@ Ask a question, inspect the source tools, and download a source-linked research 
 - **Explicit LangGraph:** researcher → tools → researcher, with a six-round tool budget.
 - **Live research:** search and read English Wikipedia; summarize with OpenAI.
 - **Offline demo:** no API key needed; a bundled RAG fixture travels through the same MCP/graph path.
+- **Report context:** topic, original demo/live mode and UTC timestamp stay with each report
+  and its Markdown export, even after switching the sidebar mode.
 - **Transparent:** inspect tool names and arguments, then export Markdown.
 
 ## Run locally

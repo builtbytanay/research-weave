@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated, TypedDict
 
@@ -109,4 +110,7 @@ async def research(topic: str, demo: bool = False):
         trace = [{"tool": call["name"], "arguments": call["args"]}
                  for message in result["messages"] if isinstance(message, AIMessage)
                  for call in message.tool_calls]
-        return {"report": result["messages"][-1].content, "trace": trace}
+        return {"report": result["messages"][-1].content, "trace": trace,
+                "topic": "What is retrieval-augmented generation?" if demo else topic.strip(),
+                "mode": "Offline demo" if demo else "Live research",
+                "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}

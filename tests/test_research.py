@@ -100,3 +100,18 @@ def test_streamlit_demo():
     assert not app.exception
     assert "result" in app.session_state
     assert "not a live lookup" in app.session_state["result"]["report"]
+
+
+async def test_export_preserves_original_run_context():
+    from datetime import datetime
+
+    from research_weave.export import export_markdown
+
+    result = await research("An unrelated topic", demo=True)
+    assert result["topic"] == "What is retrieval-augmented generation?"
+    assert datetime.fromisoformat(result["created_at"]).utcoffset().total_seconds() == 0
+    markdown = export_markdown(result)
+    assert "Mode: Offline demo" in markdown
+    assert result["topic"] in markdown
+    assert result["created_at"] in markdown
+    assert result["report"] in markdown

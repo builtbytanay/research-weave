@@ -4,6 +4,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from research_weave.agent import research
+from research_weave.export import export_markdown
 
 load_dotenv()
 st.set_page_config(page_title="Research Weave", page_icon="🔎", layout="wide")
@@ -42,8 +43,11 @@ if submitted:
                  "connection, then retry. Offline demo works without these.")
 if "result" in st.session_state:
     result = st.session_state.result
+    st.text(result["topic"])
+    st.caption(f"{result['mode']} · Created {result['created_at']} (UTC)")
     st.markdown(result["report"])
-    st.download_button("Download brief (.md)", result["report"], "research-brief.md", "text/markdown")
+    st.download_button("Download brief (.md)", export_markdown(result),
+                       "research-brief.md", "text/markdown")
     with st.expander("Inspect MCP tool calls"):
         st.json(result["trace"])
 else:
